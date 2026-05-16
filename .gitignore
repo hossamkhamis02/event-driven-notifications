@@ -1,0 +1,33 @@
+# Build outputs
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# NuGet
+*.nupkg
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+
+# Mock output
+output/
+
+# EF Core Migrations (can be generated)
+# Migrations/
+
+# Test results
+TestResults/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db

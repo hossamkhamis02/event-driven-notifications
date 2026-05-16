@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Failed</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header { background-color: #d13438; color: #ffffff; padding: 24px; text-align: center; }
+        .content { padding: 24px; }
+        h1 { margin: 0; font-size: 24px; }
+        p { color: #555555; line-height: 1.5; }
+        .details { background-color: #fafafa; padding: 16px; border-radius: 4px; margin: 16px 0; }
+        .details p { margin: 8px 0; }
+        .button { display: inline-block; padding: 14px 28px; background-color: #d13438; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600; }
+        .footer { padding: 16px 24px; background-color: #fafafa; text-align: center; font-size: 12px; color: #888888; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Payment Failed</h1>
+        </div>
+        <div class="content">
+            <p>We were unable to process your payment for order <strong>#@Model.OrderId</strong>.</p>
+            <div class="details">
+                <p><strong>Amount:</strong> @Model.AttemptedAmount.ToString("C")</p>
+                <p><strong>Reason:</strong> @Model.FailureReason</p>
+                <p><strong>Time:</strong> @Model.FailedAt.ToString("yyyy-MM-dd HH:mm")</p>
+            </div>
+            <p>Please update your payment method and try again:</p>
+            <a href="@Model.RetryLink" class="button">Retry Payment</a>
+        </div>
+        <div class="footer">
+            &copy; @DateTime.Now.Year Event-Driven Notifications Demo
+        </div>
+    </div>
+</body>
+</html>

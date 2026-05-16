@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Notifications.Consumer/Notifications.Consumer.csproj" />
+    <Project Path="src/Notifications.Core/Notifications.Core.csproj" />
+    <Project Path="src/Notifications.Infrastructure/Notifications.Infrastructure.csproj" />
+    <Project Path="src/Notifications.Publisher/Notifications.Publisher.csproj" />
+    <Project Path="src/Notifications.Templates/Notifications.Templates.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Notifications.Consumer.Tests/Notifications.Consumer.Tests.csproj" />
+    <Project Path="tests/Notifications.Infrastructure.Tests/Notifications.Infrastructure.Tests.csproj" />
+    <Project Path="tests/Notifications.Publisher.Tests/Notifications.Publisher.Tests.csproj" />
+  </Folder>
+</Solution>

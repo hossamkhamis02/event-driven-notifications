@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmation</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header { background-color: #0078d4; color: #ffffff; padding: 24px; text-align: center; }
+        .content { padding: 24px; }
+        h1 { margin: 0; font-size: 24px; }
+        h2 { color: #333333; font-size: 18px; margin-top: 24px; }
+        p { color: #555555; line-height: 1.5; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th { background-color: #f0f0f0; color: #333333; padding: 10px; text-align: left; border-bottom: 2px solid #dddddd; font-weight: 600; }
+        td { padding: 10px; border-bottom: 1px solid #eeeeee; color: #555555; }
+        .total { font-size: 18px; font-weight: 700; color: #0078d4; text-align: right; margin-top: 16px; }
+        .footer { padding: 16px 24px; background-color: #fafafa; text-align: center; font-size: 12px; color: #888888; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Order Confirmation</h1>
+        </div>
+        <div class="content">
+            <p>Hello <strong>@Model.CustomerName</strong>,</p>
+            <p>Thank you for your order! Here are the details:</p>
+
+            <h2>Order #@Model.OrderId</h2>
+            <p><strong>Date:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Price.ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <p class="total">Total: @Model.TotalAmount.ToString("C") @Model.CurrencyCode</p>
+        </div>
+        <div class="footer">
+            &copy; @DateTime.Now.Year Event-Driven Notifications Demo
+        </div>
+    </div>
+</body>
+</html>

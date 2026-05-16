@@ -1,0 +1,52 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: notifications-sql
+    environment:
+      SA_PASSWORD: "YourStrong@Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+
+  publisher:
+    build:
+      context: .
+      dockerfile: src/Notifications.Publisher/Dockerfile
+    container_name: notifications-publisher
+    depends_on:
+      - sqlserver
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=NotificationsDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;
+      - ServiceBus__ConnectionString=Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;
+      - ServiceBus__TopicName=notifications
+      - UseMockEmail=true
+      - UseMockSms=true
+      - MockOutputPath=/app/output
+    ports:
+      - "5000:8080"
+    volumes:
+      - ./output:/app/output
+
+  consumer:
+    build:
+      context: .
+      dockerfile: src/Notifications.Consumer/Dockerfile
+    container_name: notifications-consumer
+    depends_on:
+      - sqlserver
+    environment:
+      - DOTNET_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=NotificationsDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;
+      - ServiceBus__ConnectionString=Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;
+      - ServiceBus__TopicName=notifications
+      - UseMockEmail=true
+      - UseMockSms=true
+      - MockOutputPath=/app/output
+    volumes:
+      - ./output:/app/output
+
+volumes:
+  sql-data:

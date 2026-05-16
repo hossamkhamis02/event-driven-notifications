@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header { background-color: #107c10; color: #ffffff; padding: 24px; text-align: center; }
+        .content { padding: 24px; text-align: center; }
+        h1 { margin: 0; font-size: 24px; }
+        p { color: #555555; line-height: 1.5; }
+        .button { display: inline-block; padding: 14px 28px; background-color: #107c10; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600; margin-top: 16px; }
+        .footer { padding: 16px 24px; background-color: #fafafa; text-align: center; font-size: 12px; color: #888888; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome, @Model.FullName!</h1>
+        </div>
+        <div class="content">
+            <p>Thanks for joining us. We're excited to have you on board!</p>
+            <p>Please verify your email address to get started:</p>
+            <a href="@Model.VerificationLink" class="button">Verify Account</a>
+            <p style="margin-top: 24px; font-size: 12px; color: #888888;">If the button doesn't work, copy and paste this link: @Model.VerificationLink</p>
+        </div>
+        <div class="footer">
+            &copy; @DateTime.Now.Year Event-Driven Notifications Demo
+        </div>
+    </div>
+</body>
+</html>
